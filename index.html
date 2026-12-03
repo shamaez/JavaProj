@@ -128,7 +128,6 @@
       <p>Java lab task for my midterm.</p>
       <span class="tag">Java</span><br>
       <a class="button" href="#preview-1">Preview</a>
-      <a class="button outline" href="https://shamaez.github.io/JavaProj/">View code</a>
     </div>
     <!-- ...to here, and paste it below. For a new pop-up, also copy the "popup" block at the bottom and change both ids (preview-1 to preview-2). -->
 
@@ -249,5 +248,70 @@ public class MidtermLabTask1A {
   </div>
 </div>
 
+<div class="card">
+      <h4>Midterm Lab Task 02</h4>
+      <p>Java lab task for my midterm.</p>
+      <span class="tag">Java</span><br>
+      <a class="button" href="#preview-2">Preview</a>
+    </div>
+              
+  <div class="popup" id="preview-2">
+    <div class="popup-box">
+      <h4>Midterm Lab Task 02</h4>
+      <p>Using 3-dimesional arrays.</p>
+
+    <h3>Lab Report</h3>
+    <iframe src="Midterm/Lab Task 2/MidtermLabTask2.pdf"></iframe>
+    <a class="button outline" href="Midterm/Lab Task 2/MidtermLabTask2.pdf" target="_blank">Open PDF</a>
+              
+  <h3>Code</h3>
+    <pre>
+      import java.util.Scanner;
+
+public class MidtermLabTask2 {
+     public static void main(String[] args) {
+        // Create a 3D array: 2 sections, 3 students, 3 subjects
+        int[][][] arr = new int[2][3][3];
+        String[] subject = {"Java", "Database", "Networking"};
+        // Create Scanner to accept inputs from user
+        Scanner input = new Scanner(System.in);
+
+        // Loop for input, student average, and section average
+        for (int sec = 0; sec < arr.length; sec++) 
+        {
+            System.out.println("SECTION " + (sec + 1));
+            System.out.println("----------------------");
+
+            double sectionTotal = 0;
+
+            for (int stud = 0; stud < arr[sec].length; stud++) {
+                System.out.println("Student " + (stud + 1));
+                int studentSum = 0;
+
+                for (int grade = 0; grade < arr[sec][stud].length; grade++) {
+                    // Display subjects
+                    System.out.printf("%-14s: ", subject[grade]);
+                    arr[sec][stud][grade] = input.nextInt();
+                    studentSum += arr[sec][stud][grade];
+                }
+
+                // Formula for student average
+                double studentAve = studentSum / (double) arr[sec][stud].length;
+                sectionTotal += studentAve;
+                // Display student average
+                System.out.printf("Student Average: %.2f\n\n", studentAve);
+            }
+
+            // Formula for section average
+            double sectionAvg = sectionTotal / arr[sec].length;
+            // Display section average
+            System.out.printf("Section Average: %.2f\n\n", sectionAvg);
+        }
+        input.close();
+    }
+}
+
+    </pre>
+              
 </body>
 </html>
